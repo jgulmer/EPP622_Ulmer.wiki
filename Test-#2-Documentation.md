@@ -1,5 +1,5 @@
 # Test #2
-
+ **Need to edit these because I put them in the wrong directory until skewer**
 ## Fastqc
 * Before beginning the assignment, I logged on to my sphinx account on the command line
 * Changed my directory to /pickett_sphinx/teaching/EPP622_2024/test2/analysis/julmer
@@ -23,4 +23,17 @@ scp julmer@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/analyses/julme
 ```
 * I then opened the files on my computer using the finder application
 
+## Skewer
+* Made a skewer directory and change into it
+```
+mkdir 2_skewer
+cd 2_skewer
+```
+
+## IGV
+* igv.org.app
+* have to scp your files into your computer (bam and bam.bai)
+* 
+
 ## 
+* VCF file tells you where there are SNPs and indwells
