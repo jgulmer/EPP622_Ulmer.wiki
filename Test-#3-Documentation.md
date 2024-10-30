@@ -50,7 +50,7 @@ flye \
 --nano-raw microcitrus_australasica_nanopore.4.fastq \
  -o microcitrus_australasica_flye.4.fastq 
 ```
-Next we submit the job. We can make sure that it is running using the `squeue` command along with the username flag (`-u`) followed by our username. WARNING: This job takes about (insert time) Started at 2:07 PM 10/30
+Next we submit the job. We can make sure that it is running using the `squeue` command along with the username flag (`-u`) followed by our username. WARNING: This job takes about an hour and a half!
 ```
 sbatch flye.qsh
 squeue -u julmer
