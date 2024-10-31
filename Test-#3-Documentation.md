@@ -119,8 +119,17 @@ nano sniffles.qsh
 #SBATCH --mail-type=END
 #SBATCH --mail-user=julmer@vols.utk.edu
 
-sniffles --input CherBrave_Run1.bam --vcf CherBrave_Run1.vcf
+sniffles --input CherBrave_Run1.bam --vcf CherBrave_Run1.sniffles.vcf
 ```
+
+Now we will view the stats using `survivor`. This program is really fast, so we don't have to use a slurm script.
+```
+mkdir 2_survivor
+cd 2_survivor
+
+
+```
+
 
 https://github.com/fritzsedlazeck/Sniffles
 te
