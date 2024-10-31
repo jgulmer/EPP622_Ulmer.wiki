@@ -50,7 +50,7 @@ flye \
 --nano-raw microcitrus_australasica_nanopore.4.fastq \
  -o microcitrus_australasica_flye.4.fastq 
 ```
-Next we submit the job. We can make sure that it is running using the `squeue` command along with the username flag (`-u`) followed by our username. WARNING: This job takes about an hour and a half!
+Next we submit the job. We can make sure that it is running using the `squeue` command along with the username flag (`-u`) followed by our username. WARNING: This job takes (_**insert**_)!
 ```
 sbatch flye.qsh
 squeue -u julmer
@@ -81,6 +81,46 @@ Write up results
 
 
 # Option 2: Structural Variants and VCF Files
+
+First we will make a `dogwood` directory inside of our username at `/lustre/isaac/proj/UTK0318/test3/analysis/julmer`.
+```
+cd /lustre/isaac/proj/UTK0318/test3/analysis/julmer
+mkdir dogwood
+cd dogwood
+```
+Once in the our `dogwood` directory, we need to link the dogwood ____ files.
+```
+ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/analysis/julmer/2_minimap2/CherBrave_Run1.bam
+ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/analysis/julmer/2_minimap2/CherBrave_Run1.bam.bai
+ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/AppSpring_1.0.0_Hap1.Chr11.fasta
+```
+We also need to install the `sniffles` package.
+```
+conda create -n sniffles bioconda::sniffles
+```
+When prompted to install the package, type `y` to proceed. Activate sniffles.
+```
+conda activate sniffles
+```
+
+```
+nano sniffles.qsh
+```
+```
+#!/bin/bash
+#SBATCH -J flye
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --output=log.txt
+#SBATCH --mail-type=END
+#SBATCH --mail-user=julmer@vols.utk.edu
+
+sniffles --input CherBrave_Run1.bam --vcf CherBrave_Run1.vcf
+```
 
 https://github.com/fritzsedlazeck/Sniffles
 te
