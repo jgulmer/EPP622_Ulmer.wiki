@@ -19,7 +19,7 @@ We can count the number of input reads using the `grep` function.
 ```
 grep -c '@' microcitrus_australasica_nanopore.4.fastq 
 ```
-506824 input reads!
+**506824 input reads!**
 
 We will create a new `conda` environment and install the `flye` package from the `bioconda` channel. When prompted to install the package, type `y` to proceed. Then activate `flye`.
 ```
@@ -70,7 +70,7 @@ Now we can view the `stats` file using `cat`.
 ```
 cat assembly.stats
 ```
-There are 639 scaffolds/contigs!
+**There are 639 scaffolds/contigs!**
 
 ## Compleasm
 Compleasm will be used to find BUSCO scores for our genome. Let's make a new directory for compleasm within the `citrus` directory and name it `2_compleasm`.
@@ -121,16 +121,13 @@ This creates an output directory named `assembly.compleasm` that we can `cd` int
 cd assembly.compleasm
 cat summary.txt
 ```
-These are our results!
-```
-## lineage: embryophyta_odb10
-S:11.65%, 188
-D:0.81%, 13
-F:0.50%, 8
-I:0.00%, 0
-M:87.05%, 1405
-N:1614
-```
+**These are our compleasm results!**
+* **S:11.65%, 188**
+* **D:0.81%, 13**
+* **F:0.50%, 8**
+* **I:0.00%, 0**
+* **M:87.05%, 1405**
+* **N:1614**
 
 
 # Option 2: Structural Variants and VCF Files
