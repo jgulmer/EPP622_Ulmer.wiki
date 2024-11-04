@@ -39,18 +39,18 @@ nano flye.qsh
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=48
 #SBATCH -A ISAAC-UTK0318
-#SBATCH -p short
-#SBATCH -q short
-#SBATCH -t 03:00:00
+#SBATCH -p campus
+#SBATCH -q campus
+#SBATCH -t 24:00:00
 #SBATCH --output=log.txt
 #SBATCH --mail-type=END
 #SBATCH --mail-user=julmer@vols.utk.edu
 
 flye \
 --nano-raw microcitrus_australasica_nanopore.4.fastq \
- -o microcitrus_australasica_flye.4.fastq 
+--out-dir flye_results
 ```
-Next we submit the job. We can make sure that it is running using the `squeue` command along with the username flag (`-u`) followed by our username. WARNING: This job takes (_**insert**_)!
+Next we submit the job. We can make sure that it is running using the `squeue` command along with the username flag (`-u`) followed by our username. WARNING: This job took about fifteen hrs for me!
 ```
 sbatch flye.qsh
 squeue -u julmer
