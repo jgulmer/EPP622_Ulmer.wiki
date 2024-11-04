@@ -9,27 +9,25 @@ mkdir citrus
 cd citrus
 ```
 ## Flye
-Our first step is to assemble the Microcitrus australiasica using flye. Let's make a flye directory and move into it. 
+Our first step is to assemble the _Microcitrus australiasica_ using flye. Let's make a flye directory, move into it, and secure copy the _Microcitrus australasica_ nanopore reads. 
 ```
 mkdir 1_flye
 cd 1_flye
-```
-
-Now we will secure copy the Microcitrus australasica nanopore reads into our `1_flye` directory.
-```
 ln -s /lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_australasica_nanopore.4.fastq .
 ```
+We can count the number of input reads using the `grep` function.
+```
+grep -c '@' microcitrus_australasica_nanopore.4.fastq 
+```
+506824 input reads!
 
-We will create a new condo environment and install the flye package from the bioconda channel. 
+We will create a new `conda` environment and install the `flye` package from the `bioconda` channel. When prompted to install the package, type `y` to proceed. Then activate `flye`.
 ```
 conda create -n flye bioconda::flye
-```
-When prompted to install the package, type `y` to proceed. Activate flye.
-```
 conda activate flye
 ```
 
-Next I made a submission script to for flye to assemble the genome using `nano`.
+Next we can make an sbatch script for flye to assemble the genome using `nano`.
 ```
 nano flye.qsh
 ```
@@ -50,34 +48,89 @@ flye \
 --nano-raw microcitrus_australasica_nanopore.4.fastq \
 --out-dir flye_results
 ```
-Next we submit the job. We can make sure that it is running using the `squeue` command along with the username flag (`-u`) followed by our username. WARNING: This job took about fifteen hrs for me!
+When we submit the job, we can make sure that it is running using the `squeue` command along with the username flag (`-u`) followed by our username. WARNING: This job took about fifteen hrs for me!
 ```
 sbatch flye.qsh
 squeue -u julmer
 ```
-**NOT FINISHED**
+Once this is finished running, it will give you a directory with a few different files including the `assembly.fasta` which is the final assembly containing contigs and possibly scaffolds, `assembly_graph.gfa` and `assembly_graph.gv` files, `assembly_info.txt` which contains extra information about contigs, and a few other files. 
+```
+ls flye_results
+```
+We are interested in the `assembly.fasta` for our next step.
 
-## BBMAP
-Next we will calculate statistics with bbmap. Let's make a new directory for bbmap within the `citrus` directory and name it `2_bbmap`.
+## BBMap
+Next we will calculate statistics with bbmap. Let's install and run BBMap on our fasta file.
 ```
-cd ../
-mkdir 2_bbmap
-cd 2_bbmap
+conda create -n bbmap bioconda::bbmap
+conda activate bbmap
+stats.sh in=assembly.fasta > assembly.stats
 ```
-**NOT FINISHED**
+Now we can view the `stats` file using `cat`.
+```
+cat assembly.stats
+```
+There are 639 scaffolds/contigs!
 
 ## Compleasm
-Compleasm will be used to find BUSCO scores for our genome. Let's make a new directory for compleasm within the `citrus` directory and name it `3_compleasm`.
+Compleasm will be used to find BUSCO scores for our genome. Let's make a new directory for compleasm within the `citrus` directory and name it `2_compleasm`.
 ```
-cd ../
-mkdir 3_compleasm
-cd 3_compleasm
+cd ../../
+mkdir 2_compleasm
+cd 2_compleasm
 ```
+Now we will install and activate compleasm and link our fasta file.
+```
+conda create -n compleasm bioconda::compleasm
+conda activate compleasm
+ln -s ../1_flye/flye_results/assembly.fasta .
+```
+To run `compleasm`, we will need to make an `sbatch` script. We will download the `embryophyta` (land plant) database to compare our `fasta` file to.
+```
+nano compleasm.qsh
+```
+```
+#!/bin/bash
+#SBATCH -J compleasm
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=10
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=julmer@utk.vols.edu
 
-Write up results 
-* number of input reads 
-* scaffold/contig statistics for each assembly 
-* BUSCO/compleasm for assembly 
+eval "$(conda shell.bash hook)"
+conda activate compleasm
+compleasm download embryophyta
+compleasm \
+                run \
+                -a assembly.fasta \
+                -o assembly.compleasm \
+                -t 10 \
+                -l embryophyta
+```
+Now we will submit our job and make sure it is running. This took about ten minutes for me.
+```
+sbatch compleasm.qsh
+squeue -u julmer
+```
+This creates an output directory named `assembly.compleasm` that we can `cd` into to view our results. 
+```
+cd assembly.compleasm
+cat summary.txt
+```
+These are our results!
+```
+## lineage: embryophyta_odb10
+S:11.65%, 188
+D:0.81%, 13
+F:0.50%, 8
+I:0.00%, 0
+M:87.05%, 1405
+N:1614
+```
 
 
 # Option 2: Structural Variants and VCF Files
