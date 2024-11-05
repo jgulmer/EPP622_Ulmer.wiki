@@ -322,6 +322,6 @@ If we wanted to compare the number of detected SVs between CuteSV and Sniffles, 
 | Duplication (DUP) | 389 | 470 |
 | Insertion (INS) | 17676 | 24575 |
 | Inversion (INV) | 162 | 1768 |
-| Translocation (TRA) | 0 | 00 |
+| Translocation (TRA) | 0 | 0 |
 | Unknown (UNK) | ~ | ~ |
 | Total SVs | 38139 | 44367 |
