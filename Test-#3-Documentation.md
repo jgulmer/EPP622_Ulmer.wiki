@@ -130,20 +130,57 @@ cat summary.txt
 * **N:1614**
 
 
-# Option 2: Structural Variants and VCF Files
+Structural Variants and VCF Files
 
-First we will make a `dogwood` directory inside of our username at `/lustre/isaac/proj/UTK0318/test3/analysis/julmer`.
+First we will make a `dogwood` directory inside of our username at `/lustre/isaac/proj/UTK0318/test3/analysis/julmer`. While we're at it, let's make a `1_minimap2` directory.
 ```
 cd /lustre/isaac/proj/UTK0318/test3/analysis/julmer
 mkdir dogwood
 cd dogwood
+mkdir 1_minimap2
+cd 1_minimap2
 ```
-Once in the our `dogwood` directory, we need to link the dogwood ____ files.
+Once in the our `1_minimap2` directory, we can install and activate `minimap2`.
 ```
-ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/analysis/julmer/2_minimap2/CherBrave_Run1.bam
-ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/analysis/julmer/2_minimap2/CherBrave_Run1.bam.bai
-ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/AppSpring_1.0.0_Hap1.Chr11.fasta
+conda create -n minimap2 bioconda::minimap2
+conda activate minimap2
 ```
+Then we need to link the Cherokee Brave dogwood fastq file and Appalachian Spring (Chromosome 11) reference genome.
+```
+ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/CherBrave_Run1_m64310e_211208_183918.fastq.gz
+ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/AppSpring_1.0.0_Hap1.Chr11* .
+```
+Next we will write a script.
+```
+nano minimap2.qsh
+```
+```
+#!/bin/bash
+#SBATCH -J minimap2
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=julmer@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate minimap2
+minimap2 -ax map-hifi -t 47 AppSpring_1.0.0_Hap1.Chr11.mmi CherBrave_Run1_m64310e_211208_183918.fastq.gz > CherBrave_Run1.sam
+```
+Let's submit our script and make sure it is running. This took about 45 minutes for me.
+```
+sbatch minimap2.qsh
+squeue -u julmer
+```
+
+**STOPPED HERE 11/4**
+
+
+
+
 We also need to install the `sniffles` package.
 ```
 conda create -n sniffles bioconda::sniffles
