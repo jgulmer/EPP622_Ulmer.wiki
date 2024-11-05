@@ -122,17 +122,21 @@ cd assembly.compleasm
 cat summary.txt
 ```
 **These are our compleasm results!**
-* **S:11.65%, 188**
-* **D:0.81%, 13**
-* **F:0.50%, 8**
-* **I:0.00%, 0**
-* **M:87.05%, 1405**
-* **N:1614**
+| Gene Description | Percentage | Actual |
+| :--- | :---: | :---: |
+| Single Copy Complete | 11.65% | 188 |
+| Duplicated Complete | 0.81% | 13 |
+| Fragmented (subclass 1) | 0.50% | 8 |
+| Fragmented (subclass 2) | 0.00% | 0 |
+| Missing | 87.05% | 1405 |
+| Total | 100% | 1614 |
 
+
+***
 
 # Structural Variants and VCF Files
 
-First we will make a `dogwood` directory inside of our username at `/lustre/isaac/proj/UTK0318/test3/analysis/julmer`. While we're at it, let's make a `1_minimap2` directory.
+First we will make a `dogwood` directory inside of our personal Test #3 analysis directory at `/lustre/isaac/proj/UTK0318/test3/analysis/julmer`. While we're at it, let's make a `minimap2` directory.
 ```
 cd /lustre/isaac/proj/UTK0318/test3/analysis/julmer
 mkdir dogwood
@@ -150,7 +154,7 @@ Then we need to link the Cherokee Brave dogwood fastq file and Appalachian Sprin
 ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/CherBrave_Run1_m64310e_211208_183918.fastq.gz
 ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/AppSpring_1.0.0_Hap1.Chr11* .
 ```
-Next we will write a script.
+Next we will write a script to run `minimap2`.
 ```
 nano minimap2.qsh
 ```
@@ -197,11 +201,11 @@ samtools sort -m 4G -@ 6 -o CherBrave_Run1.bam CherBrave_Run1.sam
 samtools flagstat CherBrave_Run1.bam > CherBrave_Run1.stats
 samtools index -@ 6 CherBrave_Run1.bam     
 ```
-Now we can make sure our output file has content.
+Now we can make sure our output file has content using the `ls -lh` command.
 ```
 ls -lh *bam
 ```
-Mine has about 23G of data. 
+Mine has about 23G of data! 
 
 ## CuteSV
 
@@ -211,7 +215,7 @@ cd ../
 mkdir 2_cutesv
 cd 2_cutesv
 ```
-We need to link the `bam` files we just made along with chromosome 11 `fasta`.
+We need to link the `bam` files we just made along with the Chromosome 11 reference genome `fasta` file.
 ```
 ln -s ../1_minimap2/*bam .
 ln -s ../1_minimap2/*bai .
@@ -286,7 +290,7 @@ ln -s ../1_minimap2/*bam .
 ln -s ../1_minimap2/*bai .
 ln -s ../1_minimap2/*fasta .
 ```
-Now we need to make a script to run `sniffles`. This took about 9:22 minutes.
+Now we need to make a script to run `sniffles`. This took about 8 minutes.
 ```
 nano sniffles.qsh
 ```
